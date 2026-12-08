@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the public command catalog and distro mapping in a browser-safe shared module so all pages use the same data.
+- Read and update private profiles through authenticated server functions and owner-scoped RLS so no caller can choose another user's ID.
+- Use the single root session subscriber for navigation/session UI, and clear private query caches before signing out.
+- Theme preferences live in profiles; apply custom color overrides only through the central theme adapter after validating the color.
