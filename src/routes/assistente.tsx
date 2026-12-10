@@ -75,7 +75,7 @@ function LinuxAssistant() {
     const question = draft.trim();
     if (!question || busy) return;
 
-    const conversation: Message[] = [...messages, { role: "user", content: question }].slice(-12);
+    const conversation: Message[] = [...messages, { role: "user" as const, content: question }].slice(-12);
     setMessages(conversation);
     setDraft("");
     setError("");
@@ -83,7 +83,7 @@ function LinuxAssistant() {
 
     try {
       const answer = await ask({ data: { messages: conversation } });
-      setMessages([...conversation, { role: "assistant", content: answer }].slice(-12));
+      setMessages([...conversation, { role: "assistant" as const, content: answer }].slice(-12));
     } catch (requestError) {
       setError(
         requestError instanceof Error
