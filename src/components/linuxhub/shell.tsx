@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Terminal, ArrowUpRight, LogOut, Menu, X } from "lucide-react";
+import { Terminal, ArrowUpRight, LogOut, Menu, X, Bot } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,6 +54,13 @@ export function Shell({ children }: { children: ReactNode }) {
               onClick={() => setOpen(false)}
             >
               Biblioteca de comandos
+            </Link>
+            <Link
+              to="/assistente"
+              activeProps={{ className: "active" }}
+              onClick={() => setOpen(false)}
+            >
+              <Bot size={16} /> Assistente IA
             </Link>
             {user && (
               <>

@@ -12,7 +12,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/linuxhub";
-import hero from "@/assets/linux-tux.asset.json";
+import hero from "@/assets/linux-tux.png";
+import ubuntuLogo from "@/assets/distro-logos/ubuntu.svg";
+import archLogo from "@/assets/distro-logos/archlinux.svg";
+import mintLogo from "@/assets/distro-logos/linuxmint.svg";
+import fedoraLogo from "@/assets/distro-logos/fedora.svg";
+import debianLogo from "@/assets/distro-logos/debian.svg";
 import { useSession } from "@/components/linuxhub/session";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -29,7 +34,7 @@ function Index() {
       <section className="home-hero">
         <img
           className="hero-image"
-          src={hero.url}
+          src={hero}
           alt="Tux, o mascote do Linux, sobre uma plataforma tecnológica iluminada em verde e roxo"
         />
         <div className="container hero-inner">
@@ -85,19 +90,20 @@ function Index() {
             <strong>SEU UNIVERSO.</strong>
           </span>
           <div className="distro-word ubuntu">
-            <span>◉</span> ubuntu
+            <img className="distro-logo" src={ubuntuLogo} alt="" /> ubuntu
           </div>
           <div className="distro-word arch">
-            <span>Λ</span> arch<span className="distro-light">linux</span>
+            <img className="distro-logo" src={archLogo} alt="" /> arch
+            <span className="distro-light">linux</span>
           </div>
           <div className="distro-word mint">
-            <span className="mint-mark">lm</span> Linux Mint
+            <img className="distro-logo" src={mintLogo} alt="" /> Linux Mint
           </div>
           <div className="distro-word fedora">
-            <span className="fedora-mark">f</span> fedora
+            <img className="distro-logo" src={fedoraLogo} alt="" /> fedora
           </div>
           <div className="distro-word debian">
-            <span>◎</span> debian
+            <img className="distro-logo" src={debianLogo} alt="" /> debian
           </div>
           <span className="more-distros">
             e muitas outras <span>+</span>

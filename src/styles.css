@@ -331,16 +331,16 @@ h3 {
   opacity: 0.76;
   font-family: var(--font-display);
 }
-.ubuntu > span {
-  font-size: 32px;
-}
 .arch {
   gap: 2px;
   font-weight: 600;
 }
-.arch > span:first-child {
-  font-size: 33px;
-  margin-right: 5px;
+.distro-logo {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 .distro-light {
   font-weight: 400;
@@ -349,36 +349,12 @@ h3 {
 .mint {
   font-size: 17px;
 }
-.mint-mark {
-  font-family: var(--font-sans);
-  border: 2px solid var(--muted-foreground);
-  border-radius: 3px 3px 9px 3px;
-  width: 28px;
-  height: 25px;
-  font-size: 17px;
-  font-weight: 600;
-  display: grid;
-  place-items: center;
-}
 .fedora {
   font-size: 22px;
-}
-.fedora-mark {
-  font-size: 25px;
-  border: 2px solid var(--muted-foreground);
-  border-radius: 50%;
-  width: 29px;
-  height: 29px;
-  display: grid;
-  place-items: center;
-  line-height: 1;
 }
 .debian {
   font-family: serif;
   font-size: 24px;
-}
-.debian > span {
-  font-size: 33px;
 }
 .more-distros {
   font-size: 10px;
@@ -1244,21 +1220,8 @@ input[type="color"] {
   .distro-word {
     font-size: 17px;
   }
-  .distro-word > span:first-child {
-    font-size: 25px;
-  }
   .mint {
     font-size: 14px;
-  }
-  .mint-mark {
-    font-size: 13px !important;
-    width: 23px;
-    height: 22px;
-  }
-  .fedora-mark {
-    font-size: 20px !important;
-    width: 24px;
-    height: 24px;
   }
   .home-features {
     padding-block: 43px;
@@ -1449,5 +1412,196 @@ input[type="color"] {
   }
   .profile-form > button {
     width: 100%;
+  }
+}
+.assistant-page .page-subtitle {
+  margin-bottom: 30px;
+}
+.assistant-access-card {
+  display: flex;
+  max-width: 560px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  padding: 38px 28px;
+  text-align: center;
+}
+.assistant-access-card h2 {
+  font-size: 22px;
+}
+.assistant-access-card p {
+  max-width: 400px;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+.assistant-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.assistant-panel {
+  max-width: 900px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.assistant-messages {
+  display: flex;
+  min-height: 360px;
+  max-height: 560px;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 28px;
+}
+.assistant-welcome {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.assistant-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+}
+.assistant-avatar-bot {
+  background: color-mix(in oklab, var(--primary) 16%, var(--card));
+  color: var(--primary);
+}
+.assistant-avatar-user {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.assistant-welcome > .assistant-avatar {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+}
+.assistant-welcome h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.assistant-welcome > p {
+  max-width: 480px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.assistant-suggestion {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 9px 13px;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.assistant-suggestion:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+.assistant-message {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  max-width: 90%;
+}
+.assistant-message.user {
+  align-self: flex-end;
+  grid-template-columns: minmax(0, 1fr) 34px;
+}
+.assistant-message.user .assistant-avatar {
+  grid-column: 2;
+  grid-row: 1;
+}
+.assistant-message p {
+  border: 1px solid var(--border);
+  border-radius: 4px 12px 12px 12px;
+  background: var(--secondary);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  padding: 11px 14px;
+  white-space: pre-wrap;
+}
+.assistant-message.user p {
+  grid-column: 1;
+  grid-row: 1;
+  border-color: color-mix(in oklab, var(--primary) 25%, var(--border));
+  background: color-mix(in oklab, var(--primary) 8%, var(--card));
+  border-radius: 12px 4px 12px 12px;
+}
+.assistant-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  padding-left: 45px;
+}
+.assistant-error {
+  align-self: center;
+  color: var(--destructive);
+  font-size: 13px;
+}
+.assistant-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 16px;
+}
+.assistant-composer textarea {
+  min-height: 58px;
+  max-height: 180px;
+  resize: vertical;
+  background: var(--background);
+  font-size: 14px;
+}
+.assistant-disclaimer {
+  padding: 0 16px 14px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .assistant-access-card {
+    padding: 28px 18px;
+  }
+  .assistant-messages {
+    min-height: 320px;
+    padding: 18px 14px;
+  }
+  .assistant-message {
+    max-width: 100%;
+  }
+  .assistant-composer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .assistant-composer button {
+    align-self: flex-end;
   }
 }
